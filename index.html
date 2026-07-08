@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central do Aluno</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f5f7;
+            color: #333;
+        }
+
+        /* Cabeçalho (Header) */
+        .header {
+            background-color: #fff;
+            padding: 10px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 900;
+            color: #003380;
+            font-style: italic;
+            letter-spacing: 1px;
+            margin-bottom: 2px;
+        }
+
+        .dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background-color: #cc0000;
+            border-radius: 50%;
+        }
+
+        .acesso-rapido {
+            background-color: #f0f2f5;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #555;
+            cursor: pointer;
+            border: 1px solid #e0e0e0;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .notification {
+            color: #007bff;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .user-greeting {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .user-icon {
+            background-color: #3399ff;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        /* Conteúdo Principal */
+        .container {
+            max-width: 1300px;
+            margin: 40px auto;
+            padding: 0 20px;
+            background-color: #fafafa;
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: normal;
+            color: #333;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .btn-boletim {
+            background-color: #0066cc;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            float: right;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .btn-boletim:hover {
+            background-color: #005bb5;
+        }
+
+        .clear {
+            clear: both;
+        }
+
+        .date-info {
+            color: #666;
+            font-size: 18px;
+            margin-top: 40px;
+            margin-bottom: 15px;
+        }
+
+        /* Tabelas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 40px;
+            background-color: #fff;
+            font-size: 13px;
+            color: #555;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        .info-table td {
+            vertical-align: top;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Tabelas de Notas */
+        .semestre-title {
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .grades-table th {
+            text-align: center;
+            font-weight: bold;
+            font-size: 12px;
+            color: #555;
+            background-color: #fff;
+        }
+
+        .grades-table td {
+            text-align: center;
+        }
+
+        .grades-table td:first-child {
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-left">
+            <div class="logo-container">
+                <div class="logo-text">UNINOVE</div>
+                <div class="dots">
+                    <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+                </div>
+            </div>
+            <div class="acesso-rapido">Acesso rápido ⌵</div>
+        </div>
+        <div class="header-right">
+            <div class="notification">🔔</div>
+            <div class="user-greeting">Olá, <span id="header-first-name">Fernando</span></div>
+            <div class="user-icon">U</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>Central do Aluno</h1>
+        
+        <button class="btn-boletim">Boletim semestres anteriores clique aqui</button>
+        <div class="clear"></div>
+
+        <div class="date-info">Consulta realizada em <span id="current-date">27/04/2026 às 11:14:57</span></div>
+
+        <table class="info-table">
+            <tr>
+                <td style="width: 20%;"><span class="info-label">RA:</span> 3623200304</td>
+                <td colspan="2" style="width: 60%;"><span class="info-label">NOME:</span> <span id="table-full-name">FERNANDO MENDES PEREIRA</span></td>
+                <td style="width: 20%;"><span class="info-label">SIT.:</span> REGULAR</td>
+            </tr>
+            <tr>
+                <td><span class="info-label">SÉRIE:</span> 05/A</td>
+                <td><span class="info-label">TURNO:</span> A DISTÂNCIA</td>
+                <td><span class="info-label">UNIDADE:</span> POLO OSASCO - DANTE BATTISTON</td>
+                <td><span class="info-label">AASS:</span> 2025/02</td>
+            </tr>
+            <tr>
+                <td colspan="4"><span class="info-label">CURSO:</span> 16031 - VERSÃO: 232 - TECNOLOGIA EM SEGURANÇA DA INFORMAÇÃO - EAD</td>
+            </tr>
+        </table>
+
+        <div class="semestre-title">50º Semestre de 2025</div>
+        <table class="grades-table">
+            <tr>
+                <th style="width: 30%;">DISCIPLINAS</th>
+                <th>REG.</th>
+                <th>S/T</th>
+                <th>AV1</th>
+                <th>AV2</th>
+                <th>UNICA</th>
+                <th>MEDIA</th>
+                <th>AMG</th>
+                <th>FALTAS</th>
+                <th>L.F.</th>
+                <th>SITUAÇÃO</th>
+            </tr>
+            <tr>
+                <td>- ANÁLISE DE RISCOS E CONTINUIDADE DE NEGÓCIOS</td>
+                <td>Mat</td>
+                <td>01/42</td>
+                <td>N/D</td>
+                <td>N/D</td>
+                <td>10.0</td>
+                <td>10</td>
+                <td>N/D</td>
+                <td>N/D</td>
+                <td>20</td>
+                <td>Cursando</td>
+            </tr>
+        </table>
+
+        <div class="semestre-title">51º Semestre de 2025</div>
+        <table class="grades-table">
+            <tr>
+                <th style="width: 30%;">DISCIPLINAS</th>
+                <th>REG.</th>
+                <th>S/T</th>
+                <th>AV1</th>
+                <th>AV2</th>
+                <th>UNICA</th>
+                <th>MEDIA</th>
+                <th>AMG</th>
+                <th>FALTAS</th>
+                <th>L.F.</th>
+                <th>SITUAÇÃO</th>
+            </tr>
+            <tr>
+                <td>- ELABORAÇÃO E IMPLANTAÇÃO DE POLÍTICA DE SEGURANÇA</td>
+                <td>Mat</td>
+                <td>01/41</td>
+                <td>N/D</td>
+                <td>N/D</td>
+                <td>10.0</td>
+                <td>10</td>
+                <td>N/D</td>
+                <td>N/D</td>
+                <td>20</td>
+                <td>Cursando</td>
+            </tr>
+        </table>
+    </div>
+
+    <script>
+        window.onload = function() {
+            // Pergunta o nome do usuário assim que a página carrega
+            let nomeCompleto = prompt("Por favor, digite seu nome completo:", "Fernando Mendes Pereira");
+            
+            // Se o usuário clicar em cancelar ou deixar vazio, mantém um padrão
+            if (!nomeCompleto || nomeCompleto.trim() === "") {
+                nomeCompleto = "Fernando Mendes Pereira";
+            }
+
+            // Extrai apenas o primeiro nome para o cabeçalho
+            let primeiroNome = nomeCompleto.split(" ")[0];
+
+            // Atualiza os elementos na tela
+            document.getElementById("table-full-name").textContent = nomeCompleto.toUpperCase();
+            document.getElementById("header-first-name").textContent = primeiroNome;
+
+            // (Opcional) Atualiza a data e hora para o momento do acesso
+            let dataAtual = new Date();
+            let dataFormatada = ("0" + dataAtual.getDate()).slice(-2) + "/" + 
+                                ("0" + (dataAtual.getMonth() + 1)).slice(-2) + "/" + 
+                                dataAtual.getFullYear() + " às " + 
+                                ("0" + dataAtual.getHours()).slice(-2) + ":" + 
+                                ("0" + dataAtual.getMinutes()).slice(-2) + ":" + 
+                                ("0" + dataAtual.getSeconds()).slice(-2);
+            document.getElementById("current-date").textContent = dataFormatada;
+        };
+    </script>
+</body>
+</html>
